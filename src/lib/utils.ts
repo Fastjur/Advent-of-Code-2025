@@ -20,8 +20,23 @@ export function parseNumbers(input: string, separator: RegExp | string = /\s+/):
 }
 
 /**
+ * Find the product of an array of numbers
+ */
+export function product(numbers: number[]): number {
+  return numbers.reduce((a, b) => a * b, 1);
+}
+
+/**
  * Sum an array of numbers
  */
 export function sum(numbers: number[]): number {
   return numbers.reduce((a, b) => a + b, 0);
+}
+
+/**
+ * Transpose a 2D array
+ */
+export function transpose<T>(grid: T[][]): T[][] {
+  if (grid.length === 0) return [];
+  return grid[0].map((_, colIndex) => grid.map((row) => row[colIndex]));
 }
